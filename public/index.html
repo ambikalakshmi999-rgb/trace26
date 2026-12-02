@@ -1,3 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><link rel="icon" href="/logo.svg"><script src="/app.js" defer></script><title>Workspace</title></head>
-<body><div id="app" aria-live="off"></div><p id="notice" role="status"></p></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace26</title><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<script defer src="/support.js"></script><script defer src="/app.js"></script></head>
+<body><header><img src="/logo.svg" alt=""><strong>Trace26</strong><small>ALK26</small></header>
+<p id="notice" role="status"></p>
+<section id="login" hidden aria-labelledby="sign-in"><h1 id="sign-in">Sign in</h1>
+<form><label>Username<input name="name" autocomplete="username" required maxlength="40"></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+<button>Sign in</button></form></section>
+<div id="workspace" hidden><main><h1 tabindex="-1">Defect board</h1><p class="intro">Follow defects through QA and record the outcome of each test case.</p>
+
+<nav aria-label="QA"><button id="board-tab">Defect board</button><button id="runs-tab">Test execution</button></nav><div id="qa"></div>
+<div class="source-bar"><label>Data source <select id="source"><option value="workspace">Workspace</option><option value="sample">Sample</option></select></label>
+<button id="samples">Load sample data</button><span id="account"></span><button id="sign-out">Sign out</button></div>
+</main></div>
+<dialog id="editor" aria-labelledby="dialog-title"><form method="dialog"><button aria-label="Close dialog">Close</button></form>
+<h2 id="dialog-title"></h2><div class="dialog-body"></div></dialog>
+</body></html>

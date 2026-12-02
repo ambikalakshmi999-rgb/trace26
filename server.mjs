@@ -83,7 +83,7 @@ if (process.env.CHECK_INTERVAL_SECONDS && actions.probe) {
   };
   setTimeout(tick,0).unref();
 }
-const staticFiles = new Map([['/',['index.html','text/html']],['/app.js',['app.js','text/javascript']],['/style.css',['style.css','text/css']],['/logo.svg',['logo.svg','image/svg+xml']]].map(([url,[path,mime]])=>[url,[readFileSync(new URL('./public/'+path,import.meta.url)),mime]]));
+const staticFiles = new Map([['/',['index.html','text/html']],['/app.js',['app.js','text/javascript']],['/support.js',['support.js','text/javascript']],['/style.css',['style.css','text/css']],['/logo.svg',['logo.svg','image/svg+xml']]].map(([url,[path,mime]])=>[url,[readFileSync(new URL('./public/'+path,import.meta.url)),mime]]));
 
 http.createServer(async (req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');

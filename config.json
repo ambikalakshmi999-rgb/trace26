@@ -41,7 +41,22 @@
           "Fail",
           "Blocked"
         ]
-      }
+      },
+      "rowActions": [
+        {
+          "id": "execute",
+          "label": "Record execution",
+          "fields": {
+            "Result": [
+              "Pass",
+              "Fail",
+              "Blocked"
+            ],
+            "Evidence": "note"
+          },
+          "admin": false
+        }
+      ]
     }
   },
   "samples": {

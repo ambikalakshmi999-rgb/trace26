@@ -23,3 +23,11 @@ form label{display:grid;gap:.2rem;margin-bottom:.75rem} textarea{min-height:5rem
 @media(max-width:760px){#desk,.monitor,.evidence,.vault,.incident{grid-template-columns:1fr!important}.board{grid-template-columns:repeat(2,minmax(0,1fr))!important}.file{grid-template-columns:1fr!important}#folders button{display:inline-block!important;width:auto!important}}
 @media(max-width:410px){.board{grid-template-columns:1fr!important}}
 .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.lane{background:#ece8f6;padding:.75rem;border-radius:8px}.lane h2{font-size:1rem}.defect{background:white;padding:.8rem;margin:.6rem 0;border-left:3px solid var(--accent);border-radius:3px}.defect h3{margin:0}.run{border-bottom:1px solid var(--line);padding:1rem 0}
+
+.appearance{display:flex;align-items:center;gap:.4rem;font-size:.85rem}
+.appearance select{padding:.35rem}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark] body{--ground:#141923;--paper:#202936;--ink:#edf0f3;--muted:#bbc6d2;--line:#526173}
+html[data-theme=dark] .lane,html[data-theme=dark] code,html[data-theme=dark] .ticket[aria-pressed=true]{background:#303c4d}
+html[data-theme=dark] .defect{background:var(--paper)}

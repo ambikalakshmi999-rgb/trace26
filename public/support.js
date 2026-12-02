@@ -15,7 +15,7 @@ const displayTime = value => Number.isFinite(Date.parse(value)) ? new Date(value
 const editButton = (kind, row, label = 'Edit') => config.tables[kind].readonly ||
   (config.tables[kind].admin && state.role !== 'admin') ? '' :
   '<button data-edit="' + kind + '" data-id="' + (row?.id ?? '') + '">' + escape(label) + '</button>';
-const actionButton = (action, label, row) => sample || (action !== 'read' && state.role !== 'admin') ? '' :
+const actionButton = (action, label, row) => sample || (state.role !== 'admin' && [...(config.actions || []), ...Object.values(config.tables).flatMap(table => table.rowActions || [])].some(spec => spec.id === action && spec.admin)) ? '' :
   '<button data-op="' + action + '" data-id="' + (row?.id ?? '') + '">' + escape(label) + '</button>';
 
 async function request(path, value) {
@@ -87,7 +87,25 @@ async function operate(action, id, data = {}) {
   if (result.document !== undefined && typeof preview === 'function') preview(result.document, id);
   return result.message || 'Operation completed';
 }
+function bindAppearance() {
+  const picker = $('#appearance');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'System';
+  try { preference = localStorage.getItem('appearance') || preference; } catch {}
+  if (['System','Light','Dark'].includes(preference)) picker.value = preference;
+  const update = () => {
+    const value = picker.value;
+    document.documentElement.dataset.theme = value === 'System' ? (system.matches ? 'dark' : 'light') : value.toLowerCase();
+  };
+  picker.onchange = () => {
+    try { localStorage.setItem('appearance', picker.value); } catch {}
+    update();
+  };
+  system.addEventListener('change', update);
+  update();
+}
 function bindWorkspace() {
+  bindAppearance();
   login.querySelector('form').onsubmit = event => {
     event.preventDefault();
     const form = event.currentTarget;

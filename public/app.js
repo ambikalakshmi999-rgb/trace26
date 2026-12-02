@@ -26,5 +26,8 @@ function testRuns() {
     editButton('cases',null,'New test case') + cases.map(row =>
       '<article class="run"><small>' + escape(row.data.Area + ' · ' + row.data.Result) + '</small><h3>' +
       escape(row.data['Test case']) + '</h3><p>' + escape(row.data.Steps) + '</p><p>Expected: ' +
-      escape(row.data.Expected) + '</p>' + editButton('cases',row,'Record result or edit case') + '</article>').join('') + '</section>';
+      escape(row.data.Expected) + '</p>' + editButton('cases',row,'Edit test case') + actionButton('execute','Record execution',row) +
+      '<details><summary>Execution history</summary>' + [...(row.data.Executions || [])].reverse().map(entry =>
+        '<p>'+escape(entry.result+' · '+entry.author+' · '+displayTime(entry.time))+'<br>'+escape(entry.evidence)+'</p>'
+      ).join('') + '</details></article>').join('') + '</section>';
 }

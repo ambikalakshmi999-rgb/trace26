@@ -160,7 +160,14 @@ http.createServer(async (req,res)=>{
       } else {
         const data=validate(table(kind).fields,input.data || {});
         if (kind==='tickets'&&data.Status==='Resolved'&&data.Resolution.toLowerCase()==='pending') fail('Enter a resolution before closing the ticket');
-        if (id) db.prepare('UPDATE records SET data=? WHERE id=?').run(JSON.stringify(data),id);
+        if (id) {
+          if (kind === 'cases') {
+            const existing = db.prepare('SELECT data FROM records WHERE id=?').get(id);
+            const history = JSON.parse(existing.data).Executions;
+            if (history) data.Executions = history;
+          }
+          db.prepare('UPDATE records SET data=? WHERE id=?').run(JSON.stringify(data),id);
+        }
         else insert(kind,name,data);
       }
       return send(res,200,{});

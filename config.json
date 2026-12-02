@@ -1,0 +1,117 @@
+{
+  "slug": "trace26",
+  "name": "Trace26",
+  "layout": "qa",
+  "category": "QUALITY ENGINEERING",
+  "heading": "QA workspace",
+  "description": "Trace defects from reproduction through verification and record test outcomes.",
+  "tables": {
+    "defects": {
+      "label": "Defects",
+      "description": "Record reproducible steps, severity and verification status.",
+      "fields": {
+        "Defect": "text",
+        "Severity": [
+          "Blocker",
+          "Major",
+          "Minor"
+        ],
+        "Status": [
+          "New",
+          "In progress",
+          "Ready for QA",
+          "Verified"
+        ],
+        "Steps": "note",
+        "Expected": "note",
+        "Actual": "note"
+      }
+    },
+    "cases": {
+      "label": "Test cases",
+      "description": "Document test steps, expected behavior and the latest execution result.",
+      "fields": {
+        "Test case": "text",
+        "Area": "text",
+        "Steps": "note",
+        "Expected": "note",
+        "Result": [
+          "Not run",
+          "Pass",
+          "Fail",
+          "Blocked"
+        ]
+      }
+    }
+  },
+  "samples": {
+    "defects": [
+      [
+        "Export omits last row",
+        "Major",
+        "Ready for QA",
+        "Create three rows and select export",
+        "All rows included",
+        "Final row missing"
+      ],
+      [
+        "Keyboard focus on modal",
+        "Minor",
+        "New",
+        "Open checkout dialog using keyboard",
+        "First control receives focus",
+        "Focus stays behind dialog"
+      ]
+    ],
+    "cases": [
+      [
+        "Valid login",
+        "Authentication",
+        "Submit valid fixture credentials",
+        "Overview opens",
+        "Pass"
+      ],
+      [
+        "Invalid login",
+        "Authentication",
+        "Submit an incorrect password",
+        "A generic error is shown",
+        "Pass"
+      ],
+      [
+        "CSV export",
+        "Reporting",
+        "Export three fixture rows",
+        "Three rows are present",
+        "Fail"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Defects logged",
+      "kind": "defects"
+    },
+    {
+      "label": "Verified fixes",
+      "kind": "defects",
+      "field": "Status",
+      "match": "Verified"
+    },
+    {
+      "label": "Passing tests",
+      "kind": "cases",
+      "field": "Result",
+      "match": "Pass"
+    }
+  ],
+  "report": {
+    "title": "Test execution results",
+    "kind": "cases",
+    "group": "Result"
+  },
+  "recent": "defects",
+  "identity": "ALK26",
+  "tagline": "Quiet ambition. Meaningful innovation.",
+  "signature": "Engineered by ALK26."
+}
